@@ -23,6 +23,7 @@
     .pill{font-size:29px;height:65px}[aria-pressed=true]{background:#ffde59!important}
     .carte{background:#c5dff3;border-radius:36px;color:#333}
     [hidden]{display:none!important}
+    #logo-top{left:618px;top:64px;width:124px;height:112px;color:#ffffffd9;pointer-events:none}
     #menu{z-index:50;will-change:transform;width:496px;height:104px;border-radius:52px;background:#7ed957;overflow:hidden}
     #menu button{background:none;color:#fff;font-size:22px;position:absolute;height:80px;top:12px;padding:0 14px;border-radius:99px;white-space:nowrap}
     #menu button[aria-current=true]{background:#ffde59;color:#2f6f63;font-weight:700}
@@ -44,7 +45,7 @@
     #va,#ve,#vp,#vh,#tabs{left:0;top:0;width:819px}
     *{scrollbar-width:none}::-webkit-scrollbar{display:none}
     #menu button[data-go=a]{display:flex;flex-direction:column;align-items:center;justify-content:center;top:5px;height:94px;width:96px}
-    #menu button[data-go=a] svg{position:static;width:54px;height:54px;color:#fff}
+    #menu button[data-go=a] svg{position:static;width:62px;height:56px;color:#fff}
     #plus{display:flex;align-items:center;justify-content:center;padding:0;line-height:1;-webkit-appearance:none;appearance:none}
     #voile{left:-1500px!important;top:-600px!important;width:3819px!important;height:3200px!important;background:#3f857ae6!important}
     body:has(#voile:not([hidden])) #menu{display:none!important}
@@ -67,7 +68,7 @@
     #f #autre+button{left:110px!important;top:1164px!important;width:599px!important;height:86px!important;font-size:30px!important;background:var(--a)!important;color:#1f4f47;font-weight:700}
     #f #autre+button:disabled{opacity:.45}
     @media(prefers-reduced-motion:no-preference){#f>*{animation:monte .3s ease-out}@keyframes monte{from{translate:0 180px;opacity:0}}}
-    #va>svg,#pct,#va>.t,#anneaux{display:none!important}
+    #va>svg:not(.lotus),#pct,#va>.t,#anneaux{display:none!important}
     #va>.carte{height:300px!important}
     #va>.carte>.t:first-child{top:34px!important}#solde{top:68px!important}
     #mince{left:48px;top:184px;width:560px;height:10px;border-radius:9px;background:#fff;overflow:hidden}#mince div{left:0;top:0;height:10px;background:#569e90}
@@ -81,10 +82,19 @@
   </style>
 </head>
 <body>
-  <img src="./icon-512.png" alt="" id="feuille" style="position:fixed;z-index:-1;pointer-events:none;left:199px;top:403px;width:696px;opacity:.16;border-radius:48px">
+  <svg id="feuille" class="lotus" viewBox="0 0 220 140" fill="none" stroke="#fff" stroke-width="7.5" stroke-linejoin="miter" aria-hidden="true" style="position:fixed;z-index:-1;pointer-events:none;left:220px;top:430px;width:640px;opacity:.14">
+    <path d="M110 18C76 46 66 78 76 112h68c10-34 0-66-34-94z"/>
+    <path d="M52 44C32 68 32 94 46 112h98c-14-36-48-60-92-68z"/>
+    <path d="M168 44c20 24 20 50 6 68H76c14-36 48-60 92-68z"/>
+    <path d="M16 74c2 22 14 34 30 38h128c16-4 28-16 30-38-36 0-68 14-94 38-26-24-58-38-94-38z"/>
+  </svg>
   <div id="s">
-    <img src="./icon-192.png" alt="Lotus" style="left:642px;top:57px;width:99px;border-radius:24px">
-    <img id="mot" src="./icon-192.png" alt="aligned" style="left:630px;top:148px;width:122px;border-radius:24px">
+    <svg id="logo-top" class="lotus" viewBox="0 0 220 140" fill="none" stroke="currentColor" stroke-width="8.5" stroke-linejoin="miter" aria-label="Lotus aligned">
+      <path d="M110 18C76 46 66 78 76 112h68c10-34 0-66-34-94z"/>
+      <path d="M52 44C32 68 32 94 46 112h98c-14-36-48-60-92-68z"/>
+      <path d="M168 44c20 24 20 50 6 68H76c14-36 48-60 92-68z"/>
+      <path d="M16 74c2 22 14 34 30 38h128c16-4 28-16 30-38-36 0-68 14-94 38-26-24-58-38-94-38z"/>
+    </svg>
     <span class="t" id="etat" role="status" style="left:80px;top:97px;font-size:29px;color:#ffde59">Chargement…</span>
     <span class="t" id="titre" style="left:78px;top:158px;font-size:66px;color:#f6f5f0">Budget</span>
     <span class="t" id="periode" style="left:80px;top:241px;font-size:29px"></span>
@@ -139,10 +149,11 @@
 
     <div id="menu">
       <button data-go="a" aria-label="Accueil" style="left:14px">
-        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M32 12c6 8 9 16 9 24-5-2-9-6-9-12 0 6-4 10-9 12 0-8 3-16 9-24z"/>
-          <path d="M14 34c7 1 13 6 18 14-7 1-14-1-19-6-3-3-3-6 1-8z"/>
-          <path d="M50 34c-7 1-13 6-18 14 7 1 14-1 19-6 3-3 3-6-1-8z"/>
+        <svg class="lotus" viewBox="0 0 220 140" fill="none" stroke="currentColor" stroke-width="11" stroke-linejoin="miter" aria-hidden="true">
+          <path d="M110 18C76 46 66 78 76 112h68c10-34 0-66-34-94z"/>
+          <path d="M52 44C32 68 32 94 46 112h98c-14-36-48-60-92-68z"/>
+          <path d="M168 44c20 24 20 50 6 68H76c14-36 48-60 92-68z"/>
+          <path d="M16 74c2 22 14 34 30 38h128c16-4 28-16 30-38-36 0-68 14-94 38-26-24-58-38-94-38z"/>
         </svg>
       </button>
       <button data-go="p" style="left:140px">Opérations</button>
@@ -188,7 +199,7 @@
       document.body.style.minHeight=innerHeight+"px";
       const fe=$("feuille"),x=(innerWidth-819*k)/2;
       if(fe.parentNode!==document.body)document.body.prepend(fe);
-      fe.style.cssText=`position:fixed;z-index:-1;pointer-events:none;left:${x+199*k}px;top:${403*k}px;width:${696*k}px;opacity:.16;border-radius:48px`;
+      fe.style.cssText=`position:fixed;z-index:-1;pointer-events:none;left:${x+180*k}px;top:${450*k}px;width:${640*k}px;opacity:.14`;
       if(m.parentNode!==document.body)document.body.append(m);
       const vv=window.visualViewport;
       const basOffset=vv?Math.max(0,innerHeight-(vv.height+vv.offsetTop)):0;
