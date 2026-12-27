@@ -26,7 +26,7 @@
     #brand-top{left:586px;top:40px;width:168px;height:186px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;pointer-events:none}
     #brand-top .lotus-img{position:static;width:126px;height:126px;object-fit:contain;mix-blend-mode:screen;filter:contrast(1.15)}
     #brand-top .word-img{position:static;width:162px;height:52px;object-fit:contain;mix-blend-mode:screen;filter:contrast(1.15);margin-top:-10px}
-    #feuille{mix-blend-mode:multiply;opacity:.34;pointer-events:none}
+    #feuille{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;z-index:-1;opacity:.28;pointer-events:none}
     #menu{z-index:50;will-change:transform;width:496px;height:104px;border-radius:52px;background:#7ed957;overflow:hidden}
     #menu button{background:none;color:#fff;font-size:22px;position:absolute;height:80px;top:12px;padding:0 14px;border-radius:99px;white-space:nowrap}
     #menu button[aria-current=true]{background:#ffde59;color:#2f6f63;font-weight:700}
@@ -87,7 +87,7 @@
   </style>
 </head>
 <body>
-  <img id="feuille" src="./icon-512.png" alt="" aria-hidden="true" style="position:fixed;z-index:-1;right:-160px;top:400px;width:820px;height:820px;object-fit:contain">
+  <img id="feuille" src="./fond-lotus.png" alt="" aria-hidden="true" onerror="this.src='./icon-512.png'">
   <div id="s">
     <div id="brand-top" aria-label="aligned">
       <img class="lotus-img" src="./lotus-blanc.png" alt="" onerror="this.src='./icon-512.png'">
@@ -190,9 +190,9 @@
     function disposer(){
       const H=1456,m=$("menu");$("s").style.height=H+"px";
       document.body.style.minHeight=innerHeight+"px";
-      const fe=$("feuille"),x=(innerWidth-819*k)/2;
+      const fe=$("feuille");
       if(fe.parentNode!==document.body)document.body.prepend(fe);
-      fe.style.cssText=`position:fixed;z-index:-1;pointer-events:none;right:${Math.round(-160*k)}px;top:${Math.round(400*k)}px;width:${Math.round(820*k)}px;height:${Math.round(820*k)}px;object-fit:contain;mix-blend-mode:multiply;opacity:.34`;
+      fe.style.cssText="position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;z-index:-1;opacity:.28;pointer-events:none";
       if(m.parentNode!==document.body)document.body.append(m);
       const vv=window.visualViewport;
       const basOffset=vv?Math.max(0,innerHeight-(vv.height+vv.offsetTop)):0;
