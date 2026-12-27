@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-title" content="aligned">
   <link rel="apple-touch-icon" href="./icon-192.png">
   <meta name="claude:search" content="Application mobile de budget familial en compte commun : solde, épargne et objectifs, opérations, plafonds et historique. Fond vert d’eau, lotus et menu vert.">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     *{box-sizing:border-box}html,body{margin:0;overflow-x:hidden}body{position:relative;background:#71b9aa;color:#fff;font-family:Poppins,system-ui,sans-serif;padding-bottom:170px}
     #s{position:absolute;top:0;left:0;width:819px;height:1456px;transform-origin:0 0;overflow:visible!important}
@@ -23,13 +23,13 @@
     .pill{font-size:29px;height:65px}[aria-pressed=true]{background:#ffde59!important}
     .carte{background:#c5dff3;border-radius:36px;color:#333}
     [hidden]{display:none!important}
-    #brand-top{left:596px;top:46px;width:152px;height:152px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#f6f5f0;pointer-events:none}
-    #brand-top svg{position:static;width:104px;height:96px;flex:none}
-    #brand-top span{position:static;font-family:"Cormorant Garamond",Georgia,serif;font-size:34px;font-weight:500;letter-spacing:.03em;line-height:.95;color:#f6f5f0}
+    #brand-top{left:586px;top:40px;width:168px;height:186px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;pointer-events:none}
+    #brand-top .lotus-img{position:static;width:126px;height:126px;object-fit:contain;mix-blend-mode:screen;filter:contrast(1.15)}
+    #brand-top .word-img{position:static;width:162px;height:52px;object-fit:contain;mix-blend-mode:screen;filter:contrast(1.15);margin-top:-10px}
+    #feuille{mix-blend-mode:multiply;opacity:.34;pointer-events:none}
     #menu{z-index:50;will-change:transform;width:496px;height:104px;border-radius:52px;background:#7ed957;overflow:hidden}
     #menu button{background:none;color:#fff;font-size:22px;position:absolute;height:80px;top:12px;padding:0 14px;border-radius:99px;white-space:nowrap}
     #menu button[aria-current=true]{background:#ffde59;color:#2f6f63;font-weight:700}
-    #menu [aria-current=true] svg{color:#2f6f63}
     .row{display:flex;justify-content:space-between;align-items:center;gap:14px}
     .ligne{padding:14px 0;border-bottom:2px solid #fff8}
     #chips{display:flex!important;flex-wrap:wrap;gap:10px 14px;align-content:flex-start}
@@ -47,7 +47,8 @@
     #va,#ve,#vp,#vh,#tabs{left:0;top:0;width:819px}
     *{scrollbar-width:none}::-webkit-scrollbar{display:none}
     #menu button[data-go=a]{display:flex;flex-direction:column;align-items:center;justify-content:center;top:6px;height:92px;width:108px;left:14px}
-    #menu button[data-go=a] svg{position:static;width:74px;height:66px;color:#fff}
+    #menu button[data-go=a] img{position:static;width:76px;height:76px;object-fit:contain;mix-blend-mode:multiply;filter:brightness(.22) contrast(1.3)}
+    #menu button[data-go=a]:not([aria-current=true]) img{filter:brightness(3.2) contrast(1.1);mix-blend-mode:screen}
     #menu button[data-go=p]{left:156px}
     #menu button[data-go=h]{left:328px}
     #plus{display:flex;align-items:center;justify-content:center;padding:0;line-height:1;-webkit-appearance:none;appearance:none}
@@ -72,7 +73,7 @@
     #f #autre+button{left:110px!important;top:1164px!important;width:599px!important;height:86px!important;font-size:30px!important;background:var(--a)!important;color:#1f4f47;font-weight:700}
     #f #autre+button:disabled{opacity:.45}
     @media(prefers-reduced-motion:no-preference){#f>*{animation:monte .3s ease-out}@keyframes monte{from{translate:0 180px;opacity:0}}}
-    #va>svg:not(.lotus),#pct,#va>.t,#anneaux{display:none!important}
+    #va>svg,#pct,#va>.t,#anneaux{display:none!important}
     #va>.carte{height:300px!important}
     #va>.carte>.t:first-child{top:34px!important}#solde{top:68px!important}
     #mince{left:48px;top:184px;width:560px;height:10px;border-radius:9px;background:#fff;overflow:hidden}#mince div{left:0;top:0;height:10px;background:#569e90}
@@ -86,25 +87,11 @@
   </style>
 </head>
 <body>
-  <svg id="feuille" class="lotus" viewBox="0 0 1024 1024" fill="none" stroke="#4f9486" stroke-width="34" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" style="position:fixed;z-index:-1;pointer-events:none;right:-150px;top:410px;width:820px;height:820px;opacity:.42">
-    <path d="M512 152C368 296 318 478 338 692h348c20-214-30-396-174-540z"/>
-    <path d="M214 342c152 12 254 114 298 350H234c-28-112-30-232-20-350z"/>
-    <path d="M810 342c-152 12-254 114-298 350h278c28-112 30-232 20-350z"/>
-    <path d="M84 452c154 20 264 108 324 240H156c-48-44-72-116-72-240z"/>
-    <path d="M940 452c-154 20-264 108-324 240h252c48-44 72-116 72-240z"/>
-    <path d="M462 692c0-96 22-172 50-222 28 50 50 126 50 222"/>
-  </svg>
+  <img id="feuille" src="./icon-512.png" alt="" aria-hidden="true" style="position:fixed;z-index:-1;right:-160px;top:400px;width:820px;height:820px;object-fit:contain">
   <div id="s">
     <div id="brand-top" aria-label="aligned">
-      <svg class="lotus" viewBox="0 0 1024 1024" fill="none" stroke="currentColor" stroke-width="34" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
-        <path d="M512 152C368 296 318 478 338 692h348c20-214-30-396-174-540z"/>
-        <path d="M214 342c152 12 254 114 298 350H234c-28-112-30-232-20-350z"/>
-        <path d="M810 342c-152 12-254 114-298 350h278c28-112 30-232 20-350z"/>
-        <path d="M84 452c154 20 264 108 324 240H156c-48-44-72-116-72-240z"/>
-        <path d="M940 452c-154 20-264 108-324 240h252c48-44 72-116 72-240z"/>
-        <path d="M462 692c0-96 22-172 50-222 28 50 50 126 50 222"/>
-      </svg>
-      <span>aligned</span>
+      <img class="lotus-img" src="./lotus-blanc.png" alt="" onerror="this.src='./icon-512.png'">
+      <img class="word-img" src="./aligned-mot.png" alt="aligned" onerror="this.style.display='none'">
     </div>
     <span class="t" id="etat" role="status" style="left:80px;top:97px;font-size:29px;color:#ffde59">Chargement…</span>
     <span class="t" id="titre" style="left:78px;top:158px;font-size:66px;color:#f6f5f0">Budget</span>
@@ -160,14 +147,7 @@
 
     <div id="menu">
       <button data-go="a" aria-label="Accueil">
-        <svg class="lotus" viewBox="0 0 1024 1024" fill="none" stroke="currentColor" stroke-width="48" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
-          <path d="M512 152C368 296 318 478 338 692h348c20-214-30-396-174-540z"/>
-          <path d="M214 342c152 12 254 114 298 350H234c-28-112-30-232-20-350z"/>
-          <path d="M810 342c-152 12-254 114-298 350h278c28-112 30-232 20-350z"/>
-          <path d="M84 452c154 20 264 108 324 240H156c-48-44-72-116-72-240z"/>
-          <path d="M940 452c-154 20-264 108-324 240h252c48-44 72-116 72-240z"/>
-          <path d="M462 692c0-96 22-172 50-222 28 50 50 126 50 222"/>
-        </svg>
+        <img src="./lotus-blanc.png" alt="" onerror="this.src='./icon-512.png'">
       </button>
       <button data-go="p">Opérations</button>
       <button data-go="h">Historique</button>
@@ -212,7 +192,7 @@
       document.body.style.minHeight=innerHeight+"px";
       const fe=$("feuille"),x=(innerWidth-819*k)/2;
       if(fe.parentNode!==document.body)document.body.prepend(fe);
-      fe.style.cssText=`position:fixed;z-index:-1;pointer-events:none;right:${Math.round(-150*k)}px;top:${Math.round(410*k)}px;width:${Math.round(820*k)}px;height:${Math.round(820*k)}px;opacity:.42`;
+      fe.style.cssText=`position:fixed;z-index:-1;pointer-events:none;right:${Math.round(-160*k)}px;top:${Math.round(400*k)}px;width:${Math.round(820*k)}px;height:${Math.round(820*k)}px;object-fit:contain;mix-blend-mode:multiply;opacity:.34`;
       if(m.parentNode!==document.body)document.body.append(m);
       const vv=window.visualViewport;
       const basOffset=vv?Math.max(0,innerHeight-(vv.height+vv.offsetTop)):0;
