@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-title" content="aligned">
   <link rel="apple-touch-icon" href="./icon-192.png">
   <meta name="claude:search" content="Application mobile de budget familial en compte commun : solde, épargne et objectifs, opérations, plafonds et historique. Fond vert d’eau, lotus et menu vert.">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     *{box-sizing:border-box}html,body{margin:0;overflow-x:hidden}body{position:relative;background:#71b9aa;color:#fff;font-family:Poppins,system-ui,sans-serif;padding-bottom:170px}
     #s{position:absolute;top:0;left:0;width:819px;height:1456px;transform-origin:0 0;overflow:visible!important}
@@ -23,7 +23,9 @@
     .pill{font-size:29px;height:65px}[aria-pressed=true]{background:#ffde59!important}
     .carte{background:#c5dff3;border-radius:36px;color:#333}
     [hidden]{display:none!important}
-    #logo-top{left:624px;top:62px;width:118px;height:118px;color:#ffffffe6;pointer-events:none}
+    #brand-top{left:596px;top:46px;width:152px;height:152px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#f6f5f0;pointer-events:none}
+    #brand-top svg{position:static;width:104px;height:96px;flex:none}
+    #brand-top span{position:static;font-family:"Cormorant Garamond",Georgia,serif;font-size:34px;font-weight:500;letter-spacing:.03em;line-height:.95;color:#f6f5f0}
     #menu{z-index:50;will-change:transform;width:496px;height:104px;border-radius:52px;background:#7ed957;overflow:hidden}
     #menu button{background:none;color:#fff;font-size:22px;position:absolute;height:80px;top:12px;padding:0 14px;border-radius:99px;white-space:nowrap}
     #menu button[aria-current=true]{background:#ffde59;color:#2f6f63;font-weight:700}
@@ -44,8 +46,10 @@
     #liste .ligne>.rel:last-child>div{height:12px!important}
     #va,#ve,#vp,#vh,#tabs{left:0;top:0;width:819px}
     *{scrollbar-width:none}::-webkit-scrollbar{display:none}
-    #menu button[data-go=a]{display:flex;flex-direction:column;align-items:center;justify-content:center;top:5px;height:94px;width:96px}
-    #menu button[data-go=a] svg{position:static;width:62px;height:62px;color:#fff}
+    #menu button[data-go=a]{display:flex;flex-direction:column;align-items:center;justify-content:center;top:6px;height:92px;width:108px;left:14px}
+    #menu button[data-go=a] svg{position:static;width:74px;height:66px;color:#fff}
+    #menu button[data-go=p]{left:156px}
+    #menu button[data-go=h]{left:328px}
     #plus{display:flex;align-items:center;justify-content:center;padding:0;line-height:1;-webkit-appearance:none;appearance:none}
     #voile{left:-1500px!important;top:-600px!important;width:3819px!important;height:3200px!important;background:#3f857ae6!important}
     body:has(#voile:not([hidden])) #menu{display:none!important}
@@ -82,7 +86,7 @@
   </style>
 </head>
 <body>
-  <svg id="feuille" class="lotus" viewBox="0 0 1024 1024" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" style="position:fixed;z-index:-1;pointer-events:none;left:180px;top:370px;width:660px;height:660px;opacity:.14">
+  <svg id="feuille" class="lotus" viewBox="0 0 1024 1024" fill="none" stroke="#4f9486" stroke-width="34" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" style="position:fixed;z-index:-1;pointer-events:none;right:-150px;top:410px;width:820px;height:820px;opacity:.42">
     <path d="M512 152C368 296 318 478 338 692h348c20-214-30-396-174-540z"/>
     <path d="M214 342c152 12 254 114 298 350H234c-28-112-30-232-20-350z"/>
     <path d="M810 342c-152 12-254 114-298 350h278c28-112 30-232 20-350z"/>
@@ -91,14 +95,17 @@
     <path d="M462 692c0-96 22-172 50-222 28 50 50 126 50 222"/>
   </svg>
   <div id="s">
-    <svg id="logo-top" class="lotus" viewBox="0 0 1024 1024" fill="none" stroke="currentColor" stroke-width="32" stroke-linecap="square" stroke-linejoin="miter" aria-label="Lotus aligned">
-      <path d="M512 152C368 296 318 478 338 692h348c20-214-30-396-174-540z"/>
-      <path d="M214 342c152 12 254 114 298 350H234c-28-112-30-232-20-350z"/>
-      <path d="M810 342c-152 12-254 114-298 350h278c28-112 30-232 20-350z"/>
-      <path d="M84 452c154 20 264 108 324 240H156c-48-44-72-116-72-240z"/>
-      <path d="M940 452c-154 20-264 108-324 240h252c48-44 72-116 72-240z"/>
-      <path d="M462 692c0-96 22-172 50-222 28 50 50 126 50 222"/>
-    </svg>
+    <div id="brand-top" aria-label="aligned">
+      <svg class="lotus" viewBox="0 0 1024 1024" fill="none" stroke="currentColor" stroke-width="34" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+        <path d="M512 152C368 296 318 478 338 692h348c20-214-30-396-174-540z"/>
+        <path d="M214 342c152 12 254 114 298 350H234c-28-112-30-232-20-350z"/>
+        <path d="M810 342c-152 12-254 114-298 350h278c28-112 30-232 20-350z"/>
+        <path d="M84 452c154 20 264 108 324 240H156c-48-44-72-116-72-240z"/>
+        <path d="M940 452c-154 20-264 108-324 240h252c48-44 72-116 72-240z"/>
+        <path d="M462 692c0-96 22-172 50-222 28 50 50 126 50 222"/>
+      </svg>
+      <span>aligned</span>
+    </div>
     <span class="t" id="etat" role="status" style="left:80px;top:97px;font-size:29px;color:#ffde59">Chargement…</span>
     <span class="t" id="titre" style="left:78px;top:158px;font-size:66px;color:#f6f5f0">Budget</span>
     <span class="t" id="periode" style="left:80px;top:241px;font-size:29px"></span>
@@ -152,8 +159,8 @@
     <div class="carte scroll" id="liste" style="left:80px;top:440px;width:656px;height:832px;padding:20px 40px;font-size:27px"></div>
 
     <div id="menu">
-      <button data-go="a" aria-label="Accueil" style="left:14px">
-        <svg class="lotus" viewBox="0 0 1024 1024" fill="none" stroke="currentColor" stroke-width="44" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+      <button data-go="a" aria-label="Accueil">
+        <svg class="lotus" viewBox="0 0 1024 1024" fill="none" stroke="currentColor" stroke-width="48" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
           <path d="M512 152C368 296 318 478 338 692h348c20-214-30-396-174-540z"/>
           <path d="M214 342c152 12 254 114 298 350H234c-28-112-30-232-20-350z"/>
           <path d="M810 342c-152 12-254 114-298 350h278c28-112 30-232 20-350z"/>
@@ -162,8 +169,8 @@
           <path d="M462 692c0-96 22-172 50-222 28 50 50 126 50 222"/>
         </svg>
       </button>
-      <button data-go="p" style="left:140px">Opérations</button>
-      <button data-go="h" style="left:316px">Historique</button>
+      <button data-go="p">Opérations</button>
+      <button data-go="h">Historique</button>
     </div>
 
     <div id="voile" hidden style="left:0;top:0;width:819px;height:1456px;background:#89c8e973"></div>
@@ -205,7 +212,7 @@
       document.body.style.minHeight=innerHeight+"px";
       const fe=$("feuille"),x=(innerWidth-819*k)/2;
       if(fe.parentNode!==document.body)document.body.prepend(fe);
-      fe.style.cssText=`position:fixed;z-index:-1;pointer-events:none;left:${x+80*k}px;top:${390*k}px;width:${660*k}px;height:${660*k}px;opacity:.14`;
+      fe.style.cssText=`position:fixed;z-index:-1;pointer-events:none;right:${Math.round(-150*k)}px;top:${Math.round(410*k)}px;width:${Math.round(820*k)}px;height:${Math.round(820*k)}px;opacity:.42`;
       if(m.parentNode!==document.body)document.body.append(m);
       const vv=window.visualViewport;
       const basOffset=vv?Math.max(0,innerHeight-(vv.height+vv.offsetTop)):0;
