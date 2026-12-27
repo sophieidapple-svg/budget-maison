@@ -1,19 +1,19 @@
 {
-  "name": "Budget maison",
-  "short_name": "Budget",
-  "start_url": "./",
-  "scope": "./",
+  "name": "aligned — Budget",
+  "short_name": "aligned",
+  "start_url": "/budget-maison/",
+  "scope": "/budget-maison/",
   "display": "standalone",
   "background_color": "#71b9aa",
   "theme_color": "#71b9aa",
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "/budget-maison/icon-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "./icon-512.png",
+      "src": "/budget-maison/icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
     }
