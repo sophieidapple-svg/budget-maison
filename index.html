@@ -1,22 +1,3 @@
-Le bouton **+** est bien centré et la barre verte du bas apparaît maintenant, mais elle est **décalée à droite et coupée** (le fond vert n'englobe plus les 3 boutons, seul le cercle jaune est centré).
-
-### Cause exacte
-
-Dans `disposer()`, `#menu` a une largeur fixe de `496px` et des positions absolues internes (`left:18px`, `left:162px`, `left:332px`). Quand vous appliquez `transform:translateX(-50%) scale(...)` sur `#menu`, le navigateur applique la mise à l'échelle à la **boîte fixe de 496px**, mais `left:50%` combiné à la précédente règle en ligne ou au `cssText` fait que la pilule verte ne s'étire pas ou dépasse à droite sur un écran étroit. Surtout, `overflow-x:hidden` sur `html,body` coupe le bord droit (`Histor`).
-
-1. **Remplacer le bloc disposer() par un centrage et une échelle propres:** Dans index.html.
-Collez le code complet ci-dessous dans `budget-maison/index.html` (il garde un conteneur `496px` centré via `transform:translateX(-50%) scale(...)` avec une limite de largeur pour qu'il ne dépasse jamais à droite, et ajoute un `margin-bottom` / `padding-bottom` pour ne pas masquer la dernière ligne).
-*Verification :* après le commit GitHub et la coche verte dans **Actions**, ouvrez l'URL sur téléphone et vérifiez que le texte **Historique** n'est plus coupé.
-
-
-2. **Forcer le rechargement de la PWA:** Android & iOS.
-Fermez complètement l'onglet ou la PWA (balayage vers le haut), puis rouvrez `[https://sophieidapple-svg.github.io/budget-maison/](https://sophieidapple-svg.github.io/budget-maison/)`.
-*Verification :* la barre verte entière (icône jaune/lotus + **Opérations** + **Historique**) tient dans l'écran.
-
-
-### `index.html` complet (prêt à copier-coller)
-
-```html
 <!doctype html>
 <html lang="fr">
 <head>
