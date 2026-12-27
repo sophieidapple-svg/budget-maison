@@ -23,7 +23,7 @@
     .pill{font-size:29px;height:65px}[aria-pressed=true]{background:#ffde59!important}
     .carte{background:#c5dff3;border-radius:36px;color:#333}
     [hidden]{display:none!important}
-    #logo-top{left:618px;top:64px;width:124px;height:112px;color:#ffffffd9;pointer-events:none}
+    #logo-top{left:624px;top:62px;width:118px;height:118px;color:#ffffffe6;pointer-events:none}
     #menu{z-index:50;will-change:transform;width:496px;height:104px;border-radius:52px;background:#7ed957;overflow:hidden}
     #menu button{background:none;color:#fff;font-size:22px;position:absolute;height:80px;top:12px;padding:0 14px;border-radius:99px;white-space:nowrap}
     #menu button[aria-current=true]{background:#ffde59;color:#2f6f63;font-weight:700}
@@ -45,7 +45,7 @@
     #va,#ve,#vp,#vh,#tabs{left:0;top:0;width:819px}
     *{scrollbar-width:none}::-webkit-scrollbar{display:none}
     #menu button[data-go=a]{display:flex;flex-direction:column;align-items:center;justify-content:center;top:5px;height:94px;width:96px}
-    #menu button[data-go=a] svg{position:static;width:62px;height:56px;color:#fff}
+    #menu button[data-go=a] svg{position:static;width:62px;height:62px;color:#fff}
     #plus{display:flex;align-items:center;justify-content:center;padding:0;line-height:1;-webkit-appearance:none;appearance:none}
     #voile{left:-1500px!important;top:-600px!important;width:3819px!important;height:3200px!important;background:#3f857ae6!important}
     body:has(#voile:not([hidden])) #menu{display:none!important}
@@ -82,18 +82,22 @@
   </style>
 </head>
 <body>
-  <svg id="feuille" class="lotus" viewBox="0 0 220 140" fill="none" stroke="#fff" stroke-width="7.5" stroke-linejoin="miter" aria-hidden="true" style="position:fixed;z-index:-1;pointer-events:none;left:220px;top:430px;width:640px;opacity:.14">
-    <path d="M110 18C76 46 66 78 76 112h68c10-34 0-66-34-94z"/>
-    <path d="M52 44C32 68 32 94 46 112h98c-14-36-48-60-92-68z"/>
-    <path d="M168 44c20 24 20 50 6 68H76c14-36 48-60 92-68z"/>
-    <path d="M16 74c2 22 14 34 30 38h128c16-4 28-16 30-38-36 0-68 14-94 38-26-24-58-38-94-38z"/>
+  <svg id="feuille" class="lotus" viewBox="0 0 1024 1024" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" style="position:fixed;z-index:-1;pointer-events:none;left:180px;top:370px;width:660px;height:660px;opacity:.14">
+    <path d="M512 152C368 296 318 478 338 692h348c20-214-30-396-174-540z"/>
+    <path d="M214 342c152 12 254 114 298 350H234c-28-112-30-232-20-350z"/>
+    <path d="M810 342c-152 12-254 114-298 350h278c28-112 30-232 20-350z"/>
+    <path d="M84 452c154 20 264 108 324 240H156c-48-44-72-116-72-240z"/>
+    <path d="M940 452c-154 20-264 108-324 240h252c48-44 72-116 72-240z"/>
+    <path d="M462 692c0-96 22-172 50-222 28 50 50 126 50 222"/>
   </svg>
   <div id="s">
-    <svg id="logo-top" class="lotus" viewBox="0 0 220 140" fill="none" stroke="currentColor" stroke-width="8.5" stroke-linejoin="miter" aria-label="Lotus aligned">
-      <path d="M110 18C76 46 66 78 76 112h68c10-34 0-66-34-94z"/>
-      <path d="M52 44C32 68 32 94 46 112h98c-14-36-48-60-92-68z"/>
-      <path d="M168 44c20 24 20 50 6 68H76c14-36 48-60 92-68z"/>
-      <path d="M16 74c2 22 14 34 30 38h128c16-4 28-16 30-38-36 0-68 14-94 38-26-24-58-38-94-38z"/>
+    <svg id="logo-top" class="lotus" viewBox="0 0 1024 1024" fill="none" stroke="currentColor" stroke-width="32" stroke-linecap="square" stroke-linejoin="miter" aria-label="Lotus aligned">
+      <path d="M512 152C368 296 318 478 338 692h348c20-214-30-396-174-540z"/>
+      <path d="M214 342c152 12 254 114 298 350H234c-28-112-30-232-20-350z"/>
+      <path d="M810 342c-152 12-254 114-298 350h278c28-112 30-232 20-350z"/>
+      <path d="M84 452c154 20 264 108 324 240H156c-48-44-72-116-72-240z"/>
+      <path d="M940 452c-154 20-264 108-324 240h252c48-44 72-116 72-240z"/>
+      <path d="M462 692c0-96 22-172 50-222 28 50 50 126 50 222"/>
     </svg>
     <span class="t" id="etat" role="status" style="left:80px;top:97px;font-size:29px;color:#ffde59">Chargement…</span>
     <span class="t" id="titre" style="left:78px;top:158px;font-size:66px;color:#f6f5f0">Budget</span>
@@ -149,11 +153,13 @@
 
     <div id="menu">
       <button data-go="a" aria-label="Accueil" style="left:14px">
-        <svg class="lotus" viewBox="0 0 220 140" fill="none" stroke="currentColor" stroke-width="11" stroke-linejoin="miter" aria-hidden="true">
-          <path d="M110 18C76 46 66 78 76 112h68c10-34 0-66-34-94z"/>
-          <path d="M52 44C32 68 32 94 46 112h98c-14-36-48-60-92-68z"/>
-          <path d="M168 44c20 24 20 50 6 68H76c14-36 48-60 92-68z"/>
-          <path d="M16 74c2 22 14 34 30 38h128c16-4 28-16 30-38-36 0-68 14-94 38-26-24-58-38-94-38z"/>
+        <svg class="lotus" viewBox="0 0 1024 1024" fill="none" stroke="currentColor" stroke-width="44" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+          <path d="M512 152C368 296 318 478 338 692h348c20-214-30-396-174-540z"/>
+          <path d="M214 342c152 12 254 114 298 350H234c-28-112-30-232-20-350z"/>
+          <path d="M810 342c-152 12-254 114-298 350h278c28-112 30-232 20-350z"/>
+          <path d="M84 452c154 20 264 108 324 240H156c-48-44-72-116-72-240z"/>
+          <path d="M940 452c-154 20-264 108-324 240h252c48-44 72-116 72-240z"/>
+          <path d="M462 692c0-96 22-172 50-222 28 50 50 126 50 222"/>
         </svg>
       </button>
       <button data-go="p" style="left:140px">Opérations</button>
@@ -199,7 +205,7 @@
       document.body.style.minHeight=innerHeight+"px";
       const fe=$("feuille"),x=(innerWidth-819*k)/2;
       if(fe.parentNode!==document.body)document.body.prepend(fe);
-      fe.style.cssText=`position:fixed;z-index:-1;pointer-events:none;left:${x+180*k}px;top:${450*k}px;width:${640*k}px;opacity:.14`;
+      fe.style.cssText=`position:fixed;z-index:-1;pointer-events:none;left:${x+80*k}px;top:${390*k}px;width:${660*k}px;height:${660*k}px;opacity:.14`;
       if(m.parentNode!==document.body)document.body.append(m);
       const vv=window.visualViewport;
       const basOffset=vv?Math.max(0,innerHeight-(vv.height+vv.offsetTop)):0;
