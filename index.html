@@ -25,7 +25,7 @@
     [hidden]{display:none!important}
     #menu button{background:none;color:#fff;font-size:22px;position:absolute;height:80px;top:12px;padding:0 14px;border-radius:99px}
     #menu button[aria-current=true]{background:#ffde59;color:#2f6f63;font-weight:700}
-    #menu [aria-current=true] img{filter:brightness(0) opacity(.6)}
+    #menu [aria-current=true] svg{color:#2f6f63}
     .row{display:flex;justify-content:space-between;align-items:center;gap:14px}
     .ligne{padding:14px 0;border-bottom:2px solid #fff8}
     #chips{display:flex!important;flex-wrap:wrap;gap:10px 14px;align-content:flex-start}
@@ -42,9 +42,9 @@
     #liste .ligne>.rel:last-child>div{height:12px!important}
     #va,#ve,#vp,#vh,#tabs{left:0;top:0;width:819px}
     *{scrollbar-width:none}::-webkit-scrollbar{display:none}
-    #menu button[data-go=a]{display:flex;flex-direction:column;align-items:center;justify-content:center;top:5px;height:94px}
-    #menu button[data-go=a] img[alt=aligned]{display:none}
-    #menu button[data-go=a] img{width:88px!important}
+    #menu button[data-go=a]{display:flex;flex-direction:column;align-items:center;justify-content:center;top:5px;height:94px;width:96px}
+    #menu button[data-go=a] svg{position:static;width:54px;height:54px;color:#fff}
+    #plus{display:flex;align-items:center;justify-content:center;padding:0;line-height:1;-webkit-appearance:none;appearance:none}
     #voile{left:-1500px!important;top:-600px!important;width:3819px!important;height:3200px!important;background:#3f857ae6!important}
     body:has(#voile:not([hidden])) #menu{display:none!important}
     #f>.carte{left:70px!important;top:440px!important;width:679px!important;height:846px!important;border-radius:56px!important;background:#1f4f47!important}
@@ -137,9 +137,12 @@
     <div class="carte scroll" id="liste" style="left:80px;top:440px;width:656px;height:832px;padding:20px 40px;font-size:27px"></div>
 
     <div id="menu" style="left:164px;top:1297px;width:496px;height:104px;border-radius:52px;background:#7ed957">
-      <button data-go="a" aria-label="Accueil" style="left:22px">
-        <img src="./icon-192.png" alt="" style="position:static;width:66px;border-radius:16px">
-        <img src="./icon-192.png" alt="aligned" style="position:static;width:70px;margin-top:2px">
+      <button data-go="a" aria-label="Accueil" style="left:18px">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M32 12c6 8 9 16 9 24-5-2-9-6-9-12 0 6-4 10-9 12 0-8 3-16 9-24z"/>
+          <path d="M14 34c7 1 13 6 18 14-7 1-14-1-19-6-3-3-3-6 1-8z"/>
+          <path d="M50 34c-7 1-13 6-18 14 7 1 14-1 19-6 3-3 3-6-1-8z"/>
+        </svg>
       </button>
       <button data-go="p" style="left:162px">Opérations</button>
       <button data-go="h" style="left:332px">Historique</button>
@@ -186,7 +189,7 @@
       if(fe.parentNode!==document.body)document.body.prepend(fe);
       fe.style.cssText=`position:fixed;z-index:-1;pointer-events:none;left:${x+199*k}px;top:${403*k}px;width:${696*k}px;opacity:.16;border-radius:48px`;
       if(m.parentNode!==document.body)document.body.append(m);
-      m.style.cssText+=`;position:fixed;left:${(innerWidth-819*k)/2+164*k}px;top:${Math.min(1297*k,innerHeight-112*k)}px;transform-origin:0 0;transform:scale(${k})`;
+      m.style.cssText=`position:fixed;left:${(innerWidth-819*k)/2+164*k}px;bottom:calc(14px + env(safe-area-inset-bottom, 0px));top:auto;transform-origin:0 100%;transform:scale(${k})`;
     }
     function cadrer(){
       if(innerWidth!==W0||!document.activeElement.matches("input")){W0=innerWidth;H0=innerHeight}
