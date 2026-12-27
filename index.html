@@ -13,7 +13,7 @@
   <meta name="claude:search" content="Application mobile de budget familial en compte commun : solde, épargne et objectifs, opérations, plafonds et historique. Fond vert d’eau, lotus et menu vert.">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    *{box-sizing:border-box}html,body{margin:0;overflow-x:hidden}body{position:relative;background:#71b9aa;color:#fff;font-family:Poppins,system-ui,sans-serif}
+    *{box-sizing:border-box}html,body{margin:0;overflow-x:hidden}body{position:relative;background:#71b9aa;color:#fff;font-family:Poppins,system-ui,sans-serif;padding-bottom:148px}
     #s{position:absolute;top:0;left:0;width:819px;height:1456px;transform-origin:0 0;overflow:visible!important}
     #s div,#s span,#s img,#s>button,#s svg{position:absolute}
     #s .row,#s .rel,#s .rel *{position:static}
@@ -23,6 +23,7 @@
     .pill{font-size:29px;height:65px}[aria-pressed=true]{background:#ffde59!important}
     .carte{background:#c5dff3;border-radius:36px;color:#333}
     [hidden]{display:none!important}
+    #menu{z-index:50;will-change:transform}
     #menu button{background:none;color:#fff;font-size:22px;position:absolute;height:80px;top:12px;padding:0 14px;border-radius:99px}
     #menu button[aria-current=true]{background:#ffde59;color:#2f6f63;font-weight:700}
     #menu [aria-current=true] svg{color:#2f6f63}
@@ -189,7 +190,11 @@
       if(fe.parentNode!==document.body)document.body.prepend(fe);
       fe.style.cssText=`position:fixed;z-index:-1;pointer-events:none;left:${x+199*k}px;top:${403*k}px;width:${696*k}px;opacity:.16;border-radius:48px`;
       if(m.parentNode!==document.body)document.body.append(m);
-      m.style.cssText=`position:fixed;left:${(innerWidth-819*k)/2+164*k}px;bottom:calc(14px + env(safe-area-inset-bottom, 0px));top:auto;transform-origin:0 100%;transform:scale(${k})`;
+      const vv=window.visualViewport;
+      const basOffset=vv?Math.max(0,innerHeight-(vv.height+vv.offsetTop)):0;
+      const scaleMenu=Math.min(k,(innerWidth-24)/496);
+      const bottomPx=Math.round(14+basOffset);
+      m.style.cssText=`position:fixed;left:50%;bottom:calc(${bottomPx}px + env(safe-area-inset-bottom, 0px));top:auto;z-index:50;transform-origin:50% 100%;transform:translateX(-50%) scale(${scaleMenu});will-change:transform`;
     }
     function cadrer(){
       if(innerWidth!==W0||!document.activeElement.matches("input")){W0=innerWidth;H0=innerHeight}
@@ -198,6 +203,10 @@
       disposer();
     }
     addEventListener("resize",cadrer);cadrer();
+    if(window.visualViewport){
+      visualViewport.addEventListener("resize",disposer);
+      visualViewport.addEventListener("scroll",disposer);
+    }
     const fmt=n=>n.toLocaleString("fr-FR",{maximumFractionDigits:2})+" "+$("dev").value;
     function grand(id,n){const e=$(id);e.textContent=fmt(n).replace("Ar","ar");e.style.fontSize=Math.min(80,1100/e.textContent.length)+"px"}
     const per=d=>{const[y,m,j]=d.split("-").map(Number),t=new Date(y,m-1-(j<S),1);return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")};
