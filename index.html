@@ -36,13 +36,13 @@
     #chips button,#chips select{font-size:29px;height:76px;padding:0 34px;background:transparent;border:3px solid #fff;border-radius:99px;color:#569e90}
     #chips button[aria-pressed=true]{background:#fff!important}
     .scroll{overflow:auto}
-    #liste{color:#569e90;border-radius:52px!important}
+    #liste{color:#333;border-radius:52px!important}
     #liste .ligne{border-bottom:3px solid #fff;padding:20px 0}
     #liste .ligne:last-child{border:0}
-    #liste .row>div:first-child{font-size:31px;font-weight:500}
+    #liste .row>div:first-child{font-size:31px;font-weight:500;color:#333}
     #liste .row>div:first-child>div{font-size:22px;font-weight:400;color:#333}
     #liste .op-revenu,#liste .op-revenu>div,#liste .op-revenu span{color:#1f7a3e!important}
-    #liste input{border-radius:99px;font-size:26px;color:#569e90}
+    #liste input{border-radius:99px;font-size:26px;color:#569e90;text-align:center;padding:0 12px}
     #liste .ligne>.rel:last-child{height:12px!important;border-radius:9px;overflow:hidden}
     #liste .ligne>.rel:last-child>div{height:12px!important}
     #va,#ve,#vp,#vh,#tabs{left:0;top:0;width:819px}
@@ -134,8 +134,8 @@
     <div id="vp">
       <button class="pill" id="vo" style="position:absolute;left:80px;top:345px;width:230px">Opérations</button>
       <button class="pill" id="vl" style="position:absolute;left:330px;top:345px;width:200px">Plafonds</button>
-      <div class="t" id="limite-resume" style="right:116px;top:425px;font-size:22px;font-weight:400;color:#fff;text-align:right"></div>
-      <div class="t" id="limite-depasse" hidden style="right:116px;top:453px;font-size:22px;font-weight:400;color:#ffde59;text-align:right"></div>
+      <div class="t" id="limite-resume" style="right:116px;top:444px;font-size:22px;font-weight:400;color:#fff;text-align:right"></div>
+      <div class="t" id="limite-depasse" hidden style="right:116px;top:472px;font-size:22px;font-weight:400;color:#ffde59;text-align:right"></div>
       <div class="t" id="totaux-op" style="left:116px;top:1234px;font-size:22px;font-weight:400;color:#fff"></div>
     </div>
     <div id="vh">
@@ -146,7 +146,7 @@
         </select>
       </div>
     </div>
-    <div class="carte scroll" id="liste" style="left:80px;top:486px;width:656px;height:736px;padding:20px 40px;font-size:27px"></div>
+    <div class="carte scroll" id="liste" style="left:80px;top:506px;width:656px;height:716px;padding:20px 40px;font-size:27px"></div>
 
     <div id="menu">
       <div id="pill-bg"></div>
@@ -298,8 +298,8 @@
       $("limite-resume").textContent="Limite : "+fmt(totalPlafonds);
       $("limite-depasse").hidden=!depassement;
       if(depassement)$("limite-depasse").textContent="Limite dépassée de +"+fmt(h.d-totalPlafonds);
-      $("liste").style.top=depassement?"486px":"462px";
-      $("liste").style.height=depassement?"736px":"760px";
+      $("liste").style.top=depassement?"506px":"478px";
+      $("liste").style.height=depassement?"716px":"744px";
 
       grand("solde",h.reste);$("rev").textContent=fmt(h.r);$("dep").textContent=fmt(h.d);
       $("report").textContent="Report du mois précédent : "+fmt(h.rep);
@@ -356,7 +356,7 @@
       else contenu=[...DEP.slice(0,8),...(par.Loisirs||data.b6?["Loisirs"]:[])].map(n=>{
         const cle="b"+CLE[n],s=par[n]||0,lim=data[cle]?.v||0,d=el("div",null,"ligne rel"),x=el("input"),t=el("div",n,"rel");
         t.append(el("div",fmt(s)+(lim?" sur "+fmt(lim):" dépensé")+(lim&&s>lim?" (dépassé)":"")));
-        x.type="number";x.min=0;x.value=lim||"";x.placeholder="Plafond";x.setAttribute("aria-label","Plafond "+n);x.style.cssText="width:200px;height:64px";
+        x.type="number";x.min=0;x.value=lim||"";x.placeholder="Plafond";x.setAttribute("aria-label","Plafond "+n);x.style.cssText="width:200px;height:64px;text-align:center;padding:0 12px";
         x.onchange=()=>{x.blur();save(cle,x.value>0?{v:+x.value}:null)};
         d.append(deux(t,x));if(lim)d.append(barre(s/lim,s>lim?"#ffde59":"#7ed957"));return d;
       });
