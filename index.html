@@ -41,6 +41,7 @@
     #liste .ligne:last-child{border:0}
     #liste .row>div:first-child{font-size:31px;font-weight:500}
     #liste .row>div:first-child>div{font-size:22px;font-weight:400;color:#333}
+    #liste .op-revenu,#liste .op-revenu>div,#liste .op-revenu span{color:#1f7a3e!important}
     #liste input{border-radius:99px;font-size:26px;color:#569e90}
     #liste .ligne>.rel:last-child{height:12px!important;border-radius:9px;overflow:hidden}
     #liste .ligne>.rel:last-child>div{height:12px!important}
@@ -133,8 +134,9 @@
     <div id="vp">
       <button class="pill" id="vo" style="position:absolute;left:80px;top:345px;width:230px">Opérations</button>
       <button class="pill" id="vl" style="position:absolute;left:330px;top:345px;width:200px">Plafonds</button>
-      <div class="t" id="limite-resume" style="left:80px;top:418px;font-size:22px;font-weight:400;color:#fff"></div>
-      <div class="t" id="limite-depasse" hidden style="left:80px;top:448px;font-size:22px;font-weight:400;color:#ffde59"></div>
+      <div class="t" id="totaux-op" style="left:80px;top:425px;font-size:22px;font-weight:400;color:#fff"></div>
+      <div class="t" id="limite-resume" style="right:83px;top:425px;font-size:22px;font-weight:400;color:#fff;text-align:right"></div>
+      <div class="t" id="limite-depasse" hidden style="right:83px;top:455px;font-size:22px;font-weight:400;color:#ffde59;text-align:right"></div>
     </div>
     <div id="vh">
       <div class="t" style="left:80px;top:355px;font-size:28px">
@@ -144,7 +146,7 @@
         </select>
       </div>
     </div>
-    <div class="carte scroll" id="liste" style="left:80px;top:482px;width:656px;height:790px;padding:20px 40px;font-size:27px"></div>
+    <div class="carte scroll" id="liste" style="left:80px;top:490px;width:656px;height:782px;padding:20px 40px;font-size:27px"></div>
 
     <div id="menu">
       <div id="pill-bg"></div>
@@ -282,21 +284,22 @@
       $("tabs").hidden=page!=="a"&&page!=="e";
       $("plus").hidden=page!=="a"&&page!=="e"&&page!=="p";
       $("plus").style.left=page==="p"?"640px":"616px";
-      $("plus").style.top=page==="p"?"345px":"324px";
-      $("plus").style.width=page==="p"?"96px":"96px";
-      $("plus").style.height=page==="p"?"65px":"96px";
-      $("plus").style.fontSize=page==="p"?"46px":"60px";
+      $("plus").style.top="324px";
+      $("plus").style.width="96px";
+      $("plus").style.height="96px";
+      $("plus").style.fontSize="60px";
       $("liste").hidden=page!=="p"&&page!=="h";
       $("ta").setAttribute("aria-pressed",page==="a");$("te").setAttribute("aria-pressed",page==="e");
       $("vo").setAttribute("aria-pressed",vue==="o");$("vl").setAttribute("aria-pressed",vue==="l");
 
       const totalPlafonds=Object.entries(data).filter(([k,v])=>/^b\d+$/.test(k)&&v?.v>0).reduce((s,[,v])=>s+(+v.v||0),0);
       const depassement=totalPlafonds>0&&h.d>totalPlafonds;
+      $("totaux-op").textContent="Revenus : "+fmt(h.r)+" · Dépenses : "+fmt(h.d);
       $("limite-resume").textContent="Limite : "+fmt(totalPlafonds);
       $("limite-depasse").hidden=!depassement;
       if(depassement)$("limite-depasse").textContent="Limite dépassée de +"+fmt(h.d-totalPlafonds);
-      $("liste").style.top=depassement?"482px":"454px";
-      $("liste").style.height=depassement?"790px":"818px";
+      $("liste").style.top=depassement?"490px":"462px";
+      $("liste").style.height=depassement?"782px":"810px";
 
       grand("solde",h.reste);$("rev").textContent=fmt(h.r);$("dep").textContent=fmt(h.d);
       $("report").textContent="Report du mois précédent : "+fmt(h.rep);
@@ -323,7 +326,9 @@
       const voir=el("button","Voir tout");voir.onclick=()=>{page="p";vue="o";render()};
       const tete=deux(el("strong","Dernières opérations"),voir);tete.className="row tete";
       const der=[...mois].sort((a,b)=>b[1].date.localeCompare(a[1].date)||b[0].localeCompare(a[0])).slice(0,3).map(([,o])=>{
-        const l=deux(el("span",(ALIAS[o.cat]||o.cat)+" · "+o.date.slice(8)+"/"+o.date.slice(5,7)),el("span",(o.type==="r"?"+ ":"− ")+fmt(o.m)));l.className="row der";return l});
+        const l=deux(el("span",(ALIAS[o.cat]||o.cat)+" · "+o.date.slice(8)+"/"+o.date.slice(5,7)),el("span",(o.type==="r"?"+ ":"− ")+fmt(o.m)));l.className="row der";
+        if(o.type==="r")l.style.color="#1f7a3e";
+        return l});
       bas.replaceChildren(duo,tete,...(der.length?der:[el("div","Aucune opération pour l’instant.","rel der")]));
 
       const objs=tout.filter(([k])=>k.startsWith("obj"));
@@ -343,9 +348,10 @@
         d.append(b,el("div","Reste "+fmt(x.reste)),el("div","Report "+fmt(x.rep)+", revenus "+fmt(x.r)+", dépenses "+fmt(x.d)));return d;
       });
       else if(vue==="o")contenu=mois.length?mois.map(([k,o])=>{
+        const isRev=o.type==="r";
         const t=el("div",(ALIAS[o.cat]||o.cat)+(o.note?" : "+o.note:""),"rel");
-        t.append(el("div",o.date.split("-").reverse().join("/")+" · "+(o.type==="r"?"+ ":"− ")+fmt(o.m)));
-        const d=deux(t,suppr(k));d.className="row ligne";return d;
+        t.append(el("div",o.date.split("-").reverse().join("/")+" · "+(isRev?"+ ":"− ")+fmt(o.m)));
+        const d=deux(t,suppr(k));d.className="row ligne"+(isRev?" op-revenu":"");return d;
       }):[el("div","Aucune opération sur cette période.")];
       else contenu=[...DEP.slice(0,8),...(par.Loisirs||data.b6?["Loisirs"]:[])].map(n=>{
         const cle="b"+CLE[n],s=par[n]||0,lim=data[cle]?.v||0,d=el("div",null,"ligne rel"),x=el("input"),t=el("div",n,"rel");
