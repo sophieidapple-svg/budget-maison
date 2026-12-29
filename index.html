@@ -21,7 +21,7 @@
     button,input,select{font:inherit;border:0;color:#569e90;background:#fff;border-radius:99px;cursor:pointer}
     input,select{cursor:auto;border-radius:22px;padding:0 20px;min-width:0;font-size:29px}
     .pill{font-size:29px;height:65px}[aria-pressed=true]{background:#ffde59!important}
-    .carte{background:#c5dff3;border-radius:36px;color:#333}
+    .carte{background:rgba(197,223,243,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:36px;color:#333}
     [hidden]{display:none!important}
     #brand-top{left:588px;top:22px;width:148px;height:148px;pointer-events:none}
     #brand-top img{position:static;width:100%;height:100%;object-fit:contain;mix-blend-mode:screen;filter:contrast(1.22)}
@@ -53,6 +53,7 @@
     #plus{display:flex;align-items:center;justify-content:center;padding:0;line-height:1;-webkit-appearance:none;appearance:none}
     #voile{left:-1500px!important;top:-600px!important;width:3819px!important;height:3200px!important;background:#3f857ae6!important}
     body:has(#voile:not([hidden])) #menu{display:none!important}
+    #f>.carte,#g>.carte{backdrop-filter:none;-webkit-backdrop-filter:none}
     #f>.carte{left:70px!important;top:440px!important;width:679px!important;height:846px!important;border-radius:56px!important;background:#1f4f47!important}
     #f{--a:#ffde59}#f:has(#sr[aria-pressed=true]){--a:#7ed957}
     #f>.t,#f #montant,#f #autre{display:none!important}
@@ -75,8 +76,8 @@
     #va>svg,#pct,#va>.t,#anneaux{display:none!important}
     #va>.carte{height:300px!important}
     #va>.carte>.t:first-child{top:34px!important}#solde{top:68px!important}
-    #mince{left:48px;top:184px;width:560px;height:10px;border-radius:9px;background:#fff;overflow:hidden}#mince div{left:0;top:0;height:10px;background:#569e90}
-    #infos{left:48px!important;top:208px!important}
+    #mince{left:48px;top:184px;width:560px;height:10px;border-radius:9px;background:#fff;overflow:hidden}#mince div{left:0;top:0;height:10px;background:#ffde59;border-radius:9px}
+    #infos{left:48px!important;top:208px!important;font-weight:400!important;color:#333!important}
     #bas{left:80px;top:800px;width:656px}
     #bas .duo{gap:20px;align-items:stretch}.mini{flex:1;background:#ffffff26;border-radius:30px;padding:18px 24px;font-size:26px}.mini strong{display:block;font-size:34px;white-space:nowrap}.mini small{font-size:20px}
     #bas .tete{margin:74px 0 4px;font-size:30px}#bas .tete button{font-size:22px;padding:6px 20px}
@@ -106,7 +107,7 @@
         <span class="t" style="left:48px;top:58px;font-size:23px">Il vous reste ce mois-ci</span>
         <span class="t" id="solde" style="left:46px;top:100px;font-size:80px;color:#000"></span>
       </div>
-      <div class="t" style="left:125px;top:766px;font-size:23px;font-weight:700;color:#1e2040;line-height:31px">
+      <div class="t" style="left:125px;top:766px;font-size:23px;font-weight:400;color:#333;line-height:31px">
         <span class="rel" id="report"></span><br><span class="rel" id="jour"></span>
       </div>
       <div class="t" style="left:119px;top:881px;font-size:35px">Revenu</div>
