@@ -26,9 +26,10 @@
     #brand-top{left:588px;top:22px;width:148px;height:148px;pointer-events:none}
     #brand-top img{position:static;width:100%;height:100%;object-fit:contain;mix-blend-mode:screen;filter:contrast(1.22)}
     #feuille{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;z-index:-1;opacity:.28;pointer-events:none}
-    #menu{z-index:50;will-change:transform;width:436px;height:86px;padding:6px;border-radius:999px;background:#7ed957;overflow:hidden;box-shadow:0 8px 24px rgba(18,54,47,.16);display:flex;align-items:center;gap:10px}
-    #menu button{position:static!important;background:none;color:#fff;font-size:20px;font-weight:700;height:74px;padding:0 16px;border-radius:999px;white-space:nowrap;display:flex;align-items:center;justify-content:center;letter-spacing:-.01em}
-    #menu button[aria-current=true]{background:#ffde59;color:#2f6f63;font-weight:700}
+    #menu{position:relative;z-index:50;will-change:transform;width:436px;height:86px;padding:6px;border-radius:999px;background:#7ed957;overflow:hidden;box-shadow:0 8px 24px rgba(18,54,47,.16);display:flex;align-items:center;gap:10px}
+    #pill-bg{position:absolute;top:6px;left:6px;height:74px;width:74px;border-radius:999px;background:#ffde59;z-index:0;transition:transform .38s cubic-bezier(.34,1.56,.64,1),width .38s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+    #menu button{position:relative!important;z-index:1;background:none!important;color:#fff;font-size:20px;font-weight:700;height:74px;padding:0 16px;border-radius:999px;white-space:nowrap;display:flex;align-items:center;justify-content:center;letter-spacing:-.01em;transition:color .25s ease}
+    #menu button[aria-current=true]{color:#2f6f63;font-weight:700}
     .row{display:flex;justify-content:space-between;align-items:center;gap:14px}
     .ligne{padding:14px 0;border-bottom:2px solid #fff8}
     #chips{display:flex!important;flex-wrap:wrap;gap:10px 14px;align-content:flex-start}
@@ -46,7 +47,7 @@
     #va,#ve,#vp,#vh,#tabs{left:0;top:0;width:819px}
     *{scrollbar-width:none}::-webkit-scrollbar{display:none}
     #menu button[data-go=a]{width:74px;flex:0 0 74px;padding:0}
-    #menu button[data-go=a] img{position:static;width:54px;height:54px;object-fit:contain;mix-blend-mode:multiply;filter:brightness(.22) contrast(1.3)}
+    #menu button[data-go=a] img{position:static;width:54px;height:54px;object-fit:contain;mix-blend-mode:multiply;filter:brightness(.22) contrast(1.3);transition:filter .25s ease}
     #menu button[data-go=a]:not([aria-current=true]) img{filter:brightness(3.2) contrast(1.1);mix-blend-mode:screen}
     #menu button[data-go=p],#menu button[data-go=h]{flex:1 1 auto;padding:0 10px}
     #plus{display:flex;align-items:center;justify-content:center;padding:0;line-height:1;-webkit-appearance:none;appearance:none}
@@ -143,6 +144,7 @@
     <div class="carte scroll" id="liste" style="left:80px;top:440px;width:656px;height:832px;padding:20px 40px;font-size:27px"></div>
 
     <div id="menu">
+      <div id="pill-bg"></div>
       <button data-go="a" aria-label="Accueil">
         <img src="./lotus-blanc.png" alt="" onerror="this.src='./icon-512.png'">
       </button>
@@ -184,6 +186,13 @@
     const auj=new Date(),iso=new Date(auj-auj.getTimezoneOffset()*6e4).toISOString().slice(0,10);
     for(let i=1;i<=28;i++)$("debut").add(new Option(i));
     let k=1;
+    function bougerPastille(){
+      const actif=document.querySelector("#menu button[aria-current=true]");
+      const bg=$("pill-bg");
+      if(!actif||!bg)return;
+      bg.style.width=actif.offsetWidth+"px";
+      bg.style.transform=`translateX(${actif.offsetLeft-6}px)`;
+    }
     function disposer(){
       const H=1456,m=$("menu");$("s").style.height=H+"px";
       document.body.style.minHeight=innerHeight+"px";
@@ -196,6 +205,7 @@
       const scaleMenu=Math.max(0.55,Math.min(1,(innerWidth-24)/436,k*1.12));
       const bottomPx=Math.round(14+basOffset);
       m.style.cssText=`position:fixed;left:50%;bottom:calc(${bottomPx}px + env(safe-area-inset-bottom, 0px));top:auto;z-index:50;width:436px;height:86px;padding:6px;border-radius:999px;background:#7ed957;overflow:hidden;box-shadow:0 8px 24px rgba(18,54,47,.16);display:flex;align-items:center;gap:10px;transform-origin:50% 100%;transform:translateX(-50%) scale(${scaleMenu});will-change:transform`;
+      bougerPastille();
     }
     function cadrer(){
       if(innerWidth!==W0||!document.activeElement.matches("input")){W0=innerWidth;H0=innerHeight}
@@ -260,8 +270,8 @@
       const p=dispo>0?h.d/dispo:h.d?1:0;
       $("jauge").style.strokeDasharray=Math.min(100,p*100)+" 100";$("jauge").style.display=p?"":"none";
       $("pct").textContent=Math.round(p*100)+" % dépensé\n"+fmt(h.d)+(demo?"\nExemple":"");
-      disposer();
       for(const b of document.querySelectorAll("#menu button"))b.setAttribute("aria-current",b.dataset.go===(page==="e"?"a":page));
+      disposer();
 
       const[pa,pm]=sel.split("-").map(Number),avant=new Date(pa,pm-2,1);
       const cle=avant.getFullYear()+"-"+String(avant.getMonth()+1).padStart(2,"0"),q=H.find(x=>x.k===cle)||{d:0};
