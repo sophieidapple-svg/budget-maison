@@ -13,7 +13,7 @@
   <meta name="claude:search" content="Application mobile de budget familial en compte commun : solde, épargne et objectifs, opérations, plafonds et historique. Fond vert d’eau, lotus et menu vert.">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    *{box-sizing:border-box}html,body{margin:0;overflow-x:hidden}body{position:relative;background:#71b9aa;color:#fff;font-family:Poppins,system-ui,sans-serif;padding-bottom:148px}
+    *{box-sizing:border-box}html,body{margin:0;overflow-x:hidden}body{position:relative;background:#71b9aa;color:#fff;font-family:Poppins,system-ui,sans-serif;padding-bottom:168px}
     #s{position:absolute;top:0;left:0;width:819px;height:1456px;transform-origin:0 0;overflow:visible!important}
     #s div,#s span,#s img,#s>button,#s svg{position:absolute}
     #s .row,#s .rel,#s .rel *{position:static}
@@ -134,9 +134,9 @@
     <div id="vp">
       <button class="pill" id="vo" style="position:absolute;left:80px;top:345px;width:230px">Opérations</button>
       <button class="pill" id="vl" style="position:absolute;left:330px;top:345px;width:200px">Plafonds</button>
-      <div class="t" id="totaux-op" style="left:80px;top:425px;font-size:22px;font-weight:400;color:#fff"></div>
-      <div class="t" id="limite-resume" style="right:83px;top:425px;font-size:22px;font-weight:400;color:#fff;text-align:right"></div>
-      <div class="t" id="limite-depasse" hidden style="right:83px;top:455px;font-size:22px;font-weight:400;color:#ffde59;text-align:right"></div>
+      <div class="t" id="limite-resume" style="left:116px;top:425px;font-size:22px;font-weight:400;color:#fff"></div>
+      <div class="t" id="limite-depasse" hidden style="left:116px;top:453px;font-size:22px;font-weight:400;color:#ffde59"></div>
+      <div class="t" id="totaux-op" style="left:116px;top:1234px;font-size:22px;font-weight:400;color:#fff"></div>
     </div>
     <div id="vh">
       <div class="t" style="left:80px;top:355px;font-size:28px">
@@ -146,7 +146,7 @@
         </select>
       </div>
     </div>
-    <div class="carte scroll" id="liste" style="left:80px;top:490px;width:656px;height:782px;padding:20px 40px;font-size:27px"></div>
+    <div class="carte scroll" id="liste" style="left:80px;top:486px;width:656px;height:736px;padding:20px 40px;font-size:27px"></div>
 
     <div id="menu">
       <div id="pill-bg"></div>
@@ -298,8 +298,8 @@
       $("limite-resume").textContent="Limite : "+fmt(totalPlafonds);
       $("limite-depasse").hidden=!depassement;
       if(depassement)$("limite-depasse").textContent="Limite dépassée de +"+fmt(h.d-totalPlafonds);
-      $("liste").style.top=depassement?"490px":"462px";
-      $("liste").style.height=depassement?"782px":"810px";
+      $("liste").style.top=depassement?"486px":"462px";
+      $("liste").style.height=depassement?"736px":"760px";
 
       grand("solde",h.reste);$("rev").textContent=fmt(h.r);$("dep").textContent=fmt(h.d);
       $("report").textContent="Report du mois précédent : "+fmt(h.rep);
