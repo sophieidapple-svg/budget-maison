@@ -53,7 +53,7 @@
     #plus{display:flex;align-items:center;justify-content:center;padding:0;line-height:1;-webkit-appearance:none;appearance:none}
     #voile{left:-1500px!important;top:-600px!important;width:3819px!important;height:3200px!important;background:#3f857ae6!important}
     body:has(#voile:not([hidden])) #menu{display:none!important}
-    #f>.carte,#g>.carte{backdrop-filter:none;-webkit-backdrop-filter:none}
+    #f>.carte,#g>.carte,#lp>.carte{backdrop-filter:none;-webkit-backdrop-filter:none}
     #f>.carte{left:70px!important;top:440px!important;width:679px!important;height:846px!important;border-radius:56px!important;background:#1f4f47!important}
     #f{--a:#ffde59}#f:has(#sr[aria-pressed=true]){--a:#7ed957}
     #f>.t,#f #montant,#f #autre{display:none!important}
@@ -133,6 +133,8 @@
     <div id="vp">
       <button class="pill" id="vo" style="position:absolute;left:80px;top:345px;width:230px">Opérations</button>
       <button class="pill" id="vl" style="position:absolute;left:330px;top:345px;width:200px">Plafonds</button>
+      <div class="t" id="limite-resume" style="left:80px;top:418px;font-size:22px;font-weight:400;color:#fff"></div>
+      <div class="t" id="limite-depasse" hidden style="left:80px;top:448px;font-size:22px;font-weight:400;color:#ffde59"></div>
     </div>
     <div id="vh">
       <div class="t" style="left:80px;top:355px;font-size:28px">
@@ -142,7 +144,7 @@
         </select>
       </div>
     </div>
-    <div class="carte scroll" id="liste" style="left:80px;top:440px;width:656px;height:832px;padding:20px 40px;font-size:27px"></div>
+    <div class="carte scroll" id="liste" style="left:80px;top:482px;width:656px;height:790px;padding:20px 40px;font-size:27px"></div>
 
     <div id="menu">
       <div id="pill-bg"></div>
@@ -174,6 +176,23 @@
       <input id="mensuel" type="number" min="1" step="any" required placeholder="Montant par mois" aria-label="Montant par mois" style="position:absolute;left:132px;top:710px;width:559px;height:100px">
       <input id="duree" type="number" min="1" max="600" required placeholder="Nombre de mois" aria-label="Nombre de mois" style="position:absolute;left:132px;top:830px;width:559px;height:100px">
       <button class="pill" style="position:absolute;left:421px;top:970px;width:271px;height:74px;background:#ffde59">Enregistrer</button>
+    </form>
+    <form id="lp" hidden>
+      <div class="carte" style="position:absolute;left:77px;top:441px;width:665px;height:520px;border-radius:52px"></div>
+      <span class="t" style="left:140px;top:500px;font-size:35px">Ajouter un plafond</span>
+      <select id="lp-cat" aria-label="Catégorie" style="position:absolute;left:132px;top:590px;width:559px;height:96px">
+        <option value="0">Nourriture</option>
+        <option value="1">Loyer</option>
+        <option value="2">Factures</option>
+        <option value="3">Carburant</option>
+        <option value="4">École</option>
+        <option value="5">Santé</option>
+        <option value="6">Loisirs</option>
+        <option value="7">Épargne</option>
+        <option value="8">Autre</option>
+      </select>
+      <input id="lp-montant" type="number" min="1" step="any" required placeholder="Montant du plafond" aria-label="Montant du plafond" style="position:absolute;left:132px;top:715px;width:559px;height:96px">
+      <button class="pill" style="position:absolute;left:421px;top:855px;width:271px;height:74px;background:#ffde59">Enregistrer</button>
     </form>
     <button id="plus" aria-label="Ajouter" style="left:616px;top:324px;width:96px;height:96px;font-size:60px;line-height:1">+</button>
   </div>
@@ -257,12 +276,27 @@
       const mois=ops.filter(([,o])=>per(o.date)===sel).sort((a,b)=>b[1].date.localeCompare(a[1].date)),par={};
       for(const[,o]of mois){const n=ALIAS[o.cat]||o.cat;par[n]=(par[n]||0)+o.m}
 
-      $("titre").textContent={a:"Budget",e:"Épargne",p:"Opérations",h:"Historique"}[page];
+      $("titre").textContent=page==="p"?(vue==="l"?"Plafonds":"Opérations"):{a:"Budget",e:"Épargne",h:"Historique"}[page];
       $("periode").textContent=bornes(sel);
       for(const[id,v]of[["va","a"],["ve","e"],["vp","p"],["vh","h"]])$(id).hidden=page!==v;
-      $("tabs").hidden=$("plus").hidden=page!=="a"&&page!=="e";$("liste").hidden=page!=="p"&&page!=="h";
+      $("tabs").hidden=page!=="a"&&page!=="e";
+      $("plus").hidden=page!=="a"&&page!=="e"&&page!=="p";
+      $("plus").style.left=page==="p"?"640px":"616px";
+      $("plus").style.top=page==="p"?"345px":"324px";
+      $("plus").style.width=page==="p"?"96px":"96px";
+      $("plus").style.height=page==="p"?"65px":"96px";
+      $("plus").style.fontSize=page==="p"?"46px":"60px";
+      $("liste").hidden=page!=="p"&&page!=="h";
       $("ta").setAttribute("aria-pressed",page==="a");$("te").setAttribute("aria-pressed",page==="e");
       $("vo").setAttribute("aria-pressed",vue==="o");$("vl").setAttribute("aria-pressed",vue==="l");
+
+      const totalPlafonds=Object.entries(data).filter(([k,v])=>/^b\d+$/.test(k)&&v?.v>0).reduce((s,[,v])=>s+(+v.v||0),0);
+      const depassement=totalPlafonds>0&&h.d>totalPlafonds;
+      $("limite-resume").textContent="Limite : "+fmt(totalPlafonds);
+      $("limite-depasse").hidden=!depassement;
+      if(depassement)$("limite-depasse").textContent="Limite dépassée de +"+fmt(h.d-totalPlafonds);
+      $("liste").style.top=depassement?"482px":"454px";
+      $("liste").style.height=depassement?"790px":"818px";
 
       grand("solde",h.reste);$("rev").textContent=fmt(h.r);$("dep").textContent=fmt(h.d);
       $("report").textContent="Report du mois précédent : "+fmt(h.rep);
@@ -333,9 +367,14 @@
       $("chips").replaceChildren(...chips);
     }
     function ouvrir(id){scrollTo(0,0);$(id).hidden=$("voile").hidden=false;$("plus").textContent="×"}
-    function fermer(){$("f").hidden=$("g").hidden=$("voile").hidden=true;$("plus").textContent="+";document.activeElement.blur()}
+    function fermer(){$("f").hidden=$("g").hidden=$("lp").hidden=$("voile").hidden=true;$("plus").textContent="+";document.activeElement.blur()}
     const neuf=()=>Date.now()+Math.random().toString(36).slice(2,6);
-    $("plus").onclick=()=>{if(!$("voile").hidden)return fermer();if(page==="e")return ouvrir("g");$("date").value=iso;saisie="";choix();ouvrir("f")};
+    $("plus").onclick=()=>{
+      if(!$("voile").hidden)return fermer();
+      if(page==="e")return ouvrir("g");
+      if(page==="p"&&vue==="l"){$("lp-montant").value="";return ouvrir("lp")}
+      $("date").value=iso;saisie="";choix();ouvrir("f");
+    };
     $("voile").onclick=fermer;
     $("sd").onclick=()=>{type="d";cat="Nourriture";choix()};$("sr").onclick=()=>{type="r";cat=REV[0];choix()};
     $("autre").onclick=()=>{cat="Autre";choix();$("note").focus()};
@@ -354,6 +393,13 @@
     $("g").onsubmit=async e=>{
       e.preventDefault();
       if(await save("obj"+neuf(),{nom:$("nom").value.trim(),mensuel:+$("mensuel").value,duree:+$("duree").value}))e.target.reset();
+      fermer();
+    };
+    $("lp").onsubmit=async e=>{
+      e.preventDefault();
+      const cle="b"+$("lp-cat").value;
+      const val=+$("lp-montant").value;
+      if(val>0)await save(cle,{v:val});
       fermer();
     };
     function activer(t){pret=true;info(t);render()}
