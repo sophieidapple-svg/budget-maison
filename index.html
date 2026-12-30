@@ -39,13 +39,13 @@
     #liste{color:#333;border-radius:52px!important}
     #liste .ligne{border-bottom:3px solid #fff;padding:20px 0;align-items:flex-start}
     #liste .ligne:last-child{border:0}
-    #liste .row>div:first-child{font-size:25px;font-weight:600;color:#333;line-height:1.25}
-    #liste .op-titre{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:25px;font-weight:600;color:#333}
+    #liste .row>div:first-child{font-size:25px;font-weight:400;color:#333;line-height:1.25}
+    #liste .op-titre{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:25px;font-weight:400;color:#333}
     #liste .op-note{font-size:21px;font-weight:400;color:#2b3a42;margin-top:4px;white-space:normal;word-break:break-word}
     #liste .op-meta{font-size:20px;font-weight:400;color:#333;margin-top:6px;white-space:normal}
-    #liste .op-badge{font-size:16px;font-weight:600;padding:2px 10px;border-radius:999px;background:#ffffffb8;color:#2f6f63}
-    #liste .op-revenu .op-titre,#liste .op-revenu .op-meta,#liste .op-revenu .op-badge{color:#1f7a3e!important}
-    #liste .op-revenu .op-badge{background:#7ed95745}
+    #liste .op-badge{font-size:16px;font-weight:400;padding:2px 10px;border-radius:999px;background:#ffffffb8;color:#2f6f63}
+    #liste .op-revenu,#liste .op-revenu .op-titre,#liste .op-revenu .op-note,#liste .op-revenu .op-meta,#liste .op-revenu .op-badge{color:#fff!important;font-weight:400!important}
+    #liste .op-revenu .op-badge{background:#ffffff2b}
     #liste input{border-radius:99px;font-size:26px;color:#569e90;text-align:center;padding:0 12px}
     #liste .ligne>.rel:last-child{height:12px!important;border-radius:9px;overflow:hidden}
     #liste .ligne>.rel:last-child>div{height:12px!important}
@@ -331,7 +331,7 @@
       const tete=deux(el("strong","Dernières opérations"),voir);tete.className="row tete";
       const der=[...mois].sort((a,b)=>b[1].date.localeCompare(a[1].date)||b[0].localeCompare(a[0])).slice(0,3).map(([,o])=>{
         const l=deux(el("span",(ALIAS[o.cat]||o.cat)+" · "+o.date.slice(8)+"/"+o.date.slice(5,7)),el("span",(o.type==="r"?"+ ":"− ")+fmt(o.m)));l.className="row der";
-        if(o.type==="r")l.style.color="#1f7a3e";
+        if(o.type==="r")l.style.color="#fff";
         return l});
       bas.replaceChildren(duo,tete,...(der.length?der:[el("div","Aucune opération pour l’instant.","rel der")]));
 
@@ -353,24 +353,30 @@
       });
       else if(vue==="o")contenu=mois.length?mois.map(([k,o])=>{
         const isRev=o.type==="r";
-        const baseTotal=isRev?h.r:h.d;
-        const part=baseTotal>0?Math.round((o.m/baseTotal)*100):0;
+        const nomCat=ALIAS[o.cat]||o.cat;
         const objNom=o.obj&&data[o.obj]?.nom?data[o.obj].nom:"";
         const infoBox=el("div",null,"rel");
 
         const titreRow=el("div",null,"op-titre");
-        titreRow.append(el("span",ALIAS[o.cat]||o.cat));
-        titreRow.append(el("span",isRev?"Revenu":"Dépense","op-badge"));
+        titreRow.append(el("span",nomCat));
         if(objNom)titreRow.append(el("span","Obj : "+objNom,"op-badge"));
         infoBox.append(titreRow);
 
         if(o.note){
-          const noteEl=el("div",o.note,"op-note");
-          infoBox.append(noteEl);
+          infoBox.append(el("div",o.note,"op-note"));
         }
 
         const dateFmt=o.date.split("-").reverse().join("/");
-        const metaText=dateFmt+" · "+(isRev?"+ ":"− ")+fmt(o.m)+(part>0?" · "+part+" % du total "+(isRev?"revenus":"dépenses"):"");
+        let mention="";
+        if(!isRev){
+          const clePlafond=CLE[nomCat]!=null?"b"+CLE[nomCat]:"";
+          const lim=clePlafond?(data[clePlafond]?.v||0):0;
+          const totalCat=par[nomCat]||0;
+          if(lim>0){
+            mention=totalCat>lim?" · dépassé de +"+fmt(totalCat-lim):" · dans le budget";
+          }
+        }
+        const metaText=dateFmt+" · "+(isRev?"+ ":"− ")+fmt(o.m)+mention;
         infoBox.append(el("div",metaText,"op-meta"));
 
         const d=deux(infoBox,suppr(k));
