@@ -210,6 +210,8 @@
     const ALIAS={Alimentation:"Nourriture","Eau et électricité":"Factures",Transport:"Carburant"};
     let data={},col=null,pret=false,sel="",S=25,ancienS=0,type="d",cat="Nourriture",vue="o",page="a",saisie="",H0=0,W0=0;
     const auj=new Date(),iso=new Date(auj-auj.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+    const heureActuelle=()=>{const n=new Date();return String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0")};
+    const cleTri=(id,o)=>(o.date||"")+"T"+(o.heure||"00:00")+"_"+id;
     for(let i=1;i<=28;i++)$("debut").add(new Option(i));
     let k=1;
     function bougerPastille(){
@@ -251,8 +253,8 @@
     const bornes=k=>{const[y,m]=k.split("-").map(Number),f={day:"numeric",month:"short",year:"numeric"};return"Du "+new Date(y,m-1,S).toLocaleDateString("fr-FR",f)+" - "+new Date(y,m,S-1).toLocaleDateString("fr-FR",f)};
     function el(t,txt,cls){const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
     function exemple(){
-      const o=(type,m,cat,note="")=>({type,m,cat,note,date:iso});
-      return{opR_EX:o("r",1500000,"Salaire","Virement mensuel"),opA_EX:o("d",400000,"Loyer","Maison principale"),opB_EX:o("d",350000,"Nourriture","Marché + riz"),opC_EX:o("d",150000,"Carburant"),opD_EX:o("d",300000,"Épargne","Versement mensuel"),objV_EX:{nom:"voiture",mensuel:1000000,duree:10}};
+      const o=(type,m,cat,note="",heure="09:00")=>({type,m,cat,note,date:iso,heure});
+      return{opR_EX:o("r",1500000,"Salaire","Virement mensuel","08:00"),opA_EX:o("d",400000,"Loyer","Maison principale","08:30"),opB_EX:o("d",350000,"Nourriture","Marché + riz","09:15"),opC_EX:o("d",150000,"Carburant","","10:00"),opD_EX:o("d",300000,"Épargne","Versement mensuel","11:00"),objV_EX:{nom:"voiture",mensuel:1000000,duree:10}};
     }
     function suppr(id){
       if(id.endsWith("_EX"))return el("span","exemple");const b=el("button","✕");b.setAttribute("aria-label","Supprimer");b.style.padding="6px 16px";b.onclick=()=>{if(b.dataset.s)save(id,null);else{b.dataset.s=1;b.textContent="Supprimer ?"}};return b}
@@ -279,7 +281,7 @@
       let c=0;
       const H=[...new Set([...Object.keys(T),cur,sel])].sort().map(k=>{const t=T[k]||{r:0,d:0},rep=c;c+=t.r-t.d;return{k,rep,...t,reste:c}});
       const h=H.find(x=>x.k===sel),dispo=h.rep+h.r;
-      const mois=ops.filter(([,o])=>per(o.date)===sel).sort((a,b)=>b[1].date.localeCompare(a[1].date)),par={};
+      const mois=ops.filter(([,o])=>per(o.date)===sel).sort((a,b)=>cleTri(b[0],b[1]).localeCompare(cleTri(a[0],a[1]))),par={};
       for(const[,o]of mois){const n=ALIAS[o.cat]||o.cat;par[n]=(par[n]||0)+o.m}
 
       $("titre").textContent=page==="p"?(vue==="l"?"Plafonds":"Opérations"):{a:"Budget",e:"Épargne",h:"Historique"}[page];
@@ -329,7 +331,7 @@
       duo.className="row duo";
       const voir=el("button","Voir tout");voir.onclick=()=>{page="p";vue="o";render()};
       const tete=deux(el("strong","Dernières opérations"),voir);tete.className="row tete";
-      const der=[...mois].sort((a,b)=>b[1].date.localeCompare(a[1].date)||b[0].localeCompare(a[0])).slice(0,3).map(([,o])=>{
+      const der=[...mois].sort((a,b)=>cleTri(b[0],b[1]).localeCompare(cleTri(a[0],a[1]))).slice(0,3).map(([,o])=>{
         const l=deux(el("span",(ALIAS[o.cat]||o.cat)+" · "+o.date.slice(8)+"/"+o.date.slice(5,7)),el("span",(o.type==="r"?"+ ":"− ")+fmt(o.m)));l.className="row der";
         if(o.type==="r")l.style.color="#fff";
         return l});
@@ -367,8 +369,9 @@
         }
 
         const dateFmt=o.date.split("-").reverse().join("/");
+        const heureFmt=o.heure?o.heure:"";
         let mention="";
-        if(!isRev){
+        if(!isRev&&o.date===iso){
           const clePlafond=CLE[nomCat]!=null?"b"+CLE[nomCat]:"";
           const lim=clePlafond?(data[clePlafond]?.v||0):0;
           const totalCat=par[nomCat]||0;
@@ -376,7 +379,7 @@
             mention=totalCat>lim?" · dépassé de +"+fmt(totalCat-lim):" · dans le budget";
           }
         }
-        const metaText=dateFmt+" · "+(isRev?"+ ":"− ")+fmt(o.m)+mention;
+        const metaText=dateFmt+(heureFmt?" · "+heureFmt:"")+" · "+(isRev?"+ ":"− ")+fmt(o.m)+mention;
         infoBox.append(el("div",metaText,"op-meta"));
 
         const d=deux(infoBox,suppr(k));
@@ -422,7 +425,7 @@
     $("dev").onchange=()=>save("cur",{v:$("dev").value});
     $("f").onsubmit=async e=>{
       e.preventDefault();
-      const o={type,m:+$("montant").value,cat,note:$("note").value.trim(),date:$("date").value};
+      const o={type,m:+$("montant").value,cat,note:$("note").value.trim(),date:$("date").value,heure:heureActuelle()};
       if(cat==="Épargne"&&saisie)o.obj=saisie;
       if(await save("op"+neuf(),o)){sel=per(o.date);$("montant").value=$("note").value="";fermer();render()}else fermer();
     };
